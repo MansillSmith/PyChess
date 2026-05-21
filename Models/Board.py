@@ -16,9 +16,9 @@ class Board:
             for j in range(self.size):
                 symbol = self.boardArray[i][j]
                 if symbol is None:
-                    line += "  "
+                    line += " "
                 else:
                     line += symbol.symbol
-                line += "|"
+                line += " |"
             print(line)
             print(topLine)

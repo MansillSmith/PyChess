@@ -16,12 +16,21 @@ class Game:
             raise NotImplementedError(f"Board can only be made for board size 8!")
         else:
             # put pawns on the second and second to last row
-            pawns = [(1, "♙ ", PieceColour.WHITE), (self.board.size-2, "♟ ", PieceColour.BLACK)]
+            pawns = [(1, "♙", PieceColour.WHITE), (self.board.size-2, "♟", PieceColour.BLACK)]
+
+            black = ['♜','♞','♝','♛','♚','♝','♞','♜']
+            white = ['♖','♘','♗','♕','♔','♗','♘','♖']
 
             for p in pawns:
                 for index, item in enumerate(self.board.boardArray[p[0]]):
                     newPiece = Piece(p[1], p[2])
                     self.board.boardArray[p[0]][index] = newPiece
+
+            for i in range(self.board.size):
+                self.board.boardArray[0][i] = Piece(white[i], PieceColour.WHITE)
+            for i in range(self.board.size):
+                self.board.boardArray[self.board.size - 1][i] = Piece(black[i], PieceColour.BLACK)
+
 
     def StartGame(self):
         # players:List[PlayerBase] = [self.player1, self.player2]
