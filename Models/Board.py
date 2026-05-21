@@ -9,14 +9,14 @@ class Board:
         self.boardArray:List[List[Optional[Piece]]] = [[None for _ in range(size)] for _ in range(size)]
 
     def DrawBoard(self):
-        topLine = " -"*self.size
+        topLine = "+──"*self.size + "+"
         print(topLine)
         for i in range(self.size):
             line:str = "|"
             for j in range(self.size):
                 symbol = self.boardArray[i][j]
                 if symbol is None:
-                    line += " "
+                    line += "  "
                 else:
                     line += symbol.symbol
                 line += "|"

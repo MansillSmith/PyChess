@@ -16,7 +16,7 @@ class Game:
             raise NotImplementedError(f"Board can only be made for board size 8!")
         else:
             # put pawns on the second and second to last row
-            pawns = [(1, "♙", PieceColour.WHITE), (self.board.size-2, "♟", PieceColour.BLACK)]
+            pawns = [(1, "♙ ", PieceColour.WHITE), (self.board.size-2, "♟ ", PieceColour.BLACK)]
 
             for p in pawns:
                 for index, item in enumerate(self.board.boardArray[p[0]]):
